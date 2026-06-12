@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김선희 | Portfolio</title>
+    <style>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [1. DESIGN SYSTEM & VARIABLES]
+           연핑크, 부드러운 노랑, 민트 컬러를 고급스러운 파스텔 톤으로 정의하고
+           유리 효과(Glassmorphism) 및 다크/라이트 중간의 세련된 배경을 구성합니다.
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff5f5 0%, #fefcf0 50%, #f0faf7 100%);
+            --primary-pink: #ffb7c5;
+            --primary-yellow: #ffeb99;
+            --primary-mint: #a8e6cf;
+            --text-main: #2c3e50;
+            --text-sub: #607d8b;
+            --card-bg: rgba(255, 255, 255, 0.65);
+            --card-border: rgba(255, 255, 255, 0.8);
+            --card-shadow: rgba(220, 200, 200, 0.15);
+            --accent-glow: rgba(255, 183, 197, 0.3);
+            --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        /* 기본 초기화 및 스크롤 바 스타일 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-family);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [2. LAYOUT & GLOBAL COMPONENTS]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        /* 섹션 공통 제목 스타일 */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            letter-spacing: -0.03em;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-yellow));
+            margin: 12px auto 0 auto;
+            border-radius: 10px;
+        }
+
+        /* 고급스러운 글래스모피즘 카드 공통 스타일 */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 183, 197, 0.25);
+            border-color: rgba(255, 183, 197, 0.5);
+        }
+
+        /* 스크롤 애니메이션 대상 기본 설정 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [3. HEADER & NAVIGATION]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-main);
+            text-decoration: none;
+            background: linear-gradient(135deg, #ff8da1, #f4c430);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [4. HERO SECTION]
+           배경의 움직이는 큰 그라데이션 오브제와 타이핑 애니메이션 적용
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* 빛나는 움직이는 배경 오브젝트 */
+        .bg-glow-1, .bg-glow-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: floatGlow 10s infinite alternate ease-in-out;
+        }
+
+        .bg-glow-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-pink);
+            top: 20%;
+            left: 15%;
+        }
+
+        .bg-glow-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--primary-yellow);
+            bottom: 15%;
+            right: 10%;
+            animation-delay: -3s;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.15); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .hero-name {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-name span {
+            background: linear-gradient(90deg, #ff8da1, #e6c640);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 타이핑 텍스트 라인 */
+        .typing-container {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            min-height: 40px;
+            margin-bottom: 40px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 24px;
+            background-color: var(--text-sub);
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            text-decoration: none;
+        }
+
+        .scroll-mouse {
+            width: 22px;
+            height: 36px;
+            border: 2px solid var(--text-sub);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-wheel {
+            width: 4px;
+            height: 8px;
+            background: var(--text-sub);
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollDown 1.5s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { top: 6px; opacity: 1; }
+            100% { top: 18px; opacity: 0; }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [5. ABOUT ME SECTION]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            background: linear-gradient(185deg, rgba(255,255,255,0.8), rgba(255,235,153,0.2));
+        }
+
+        /* 아바타 대체용 기하학 고급 그래픽 디자인 */
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            background: linear-gradient(45deg, var(--primary-pink), var(--primary-yellow), var(--primary-mint));
+            margin-bottom: 24px;
+            box-shadow: 0 15px 30px var(--accent-glow);
+            animation: morphing 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            50% { border-radius: 60% 40% 50% 70% / 50% 60% 40% 60%; }
+            100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .profile-sub {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            font-weight: 600;
+            padding: 4px 12px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 20px;
+        }
+
+        .info-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-box {
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .info-box h4 {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [6. MY SKILLS SECTION]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .skills-container {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 4px;
+        }
+
+        .skill-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .skill-desc {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            width: 0%; /* JS로 제어 및 애니메이션 */
+            border-radius: 20px;
+            transition: width 1.5s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+
+        /* 각 스킬별 고유 그라데이션 지정 */
+        .fill-story { background: linear-gradient(90deg, var(--primary-pink), #ff8da1); }
+        .fill-socio { background: linear-gradient(90deg, var(--primary-yellow), #e6c640); }
+        .fill-movie { background: linear-gradient(90deg, var(--primary-mint), #76d7b4); }
+        .fill-empathy { background: linear-gradient(90deg, #b3e5fc, #81d4fa); }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [7. MY FAVORITES SECTION]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .fav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .fav-card {
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        .fav-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .fav-card:hover .fav-icon {
+            transform: scale(1.25) rotate(10deg);
+        }
+
+        .fav-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .fav-card p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [8. MY DREAM SECTION]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .dream-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .dream-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(168,230,207,0.15) 100%);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .dream-text h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .dream-text p {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .dream-tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dream-tag {
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 미래적/기하학적 일러스트를 코드로 대체 */
+        .dream-graphic {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle-main {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-yellow) 0%, rgba(255,235,153,0) 70%);
+            position: absolute;
+            animation: pulse 3s infinite alternate;
+        }
+
+        .circle-orbit {
+            width: 220px;
+            height: 220px;
+            border: 2px dashed var(--primary-mint);
+            border-radius: 50%;
+            position: absolute;
+            animation: spinOrbit 20s linear infinite;
+        }
+
+        .satellite {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px var(--primary-pink);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        @keyframes spinOrbit {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [9. QUOTE SECTION]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        #quote {
+            padding: 80px 0;
+        }
+
+        .quote-card {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,183,197,0.1), rgba(255,235,153,0.1));
+            border-color: rgba(255,183,197,0.3);
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            line-height: 1;
+            color: var(--primary-pink);
+            opacity: 0.5;
+            margin-bottom: 10px;
+            font-family: Georgia, serif;
+        }
+
+        .quote-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            word-break: keep-all;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-sub);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [10. FOOTER]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        footer {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--card-border);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-text span {
+            color: #ff6b81;
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #90a4ae;
+            margin-top: 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           [11. RESPONSIVE DESIGN (반응형 대응)]
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .dream-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .dream-graphic {
+                margin-top: 20px;
+            }
+            .dream-tag-container {
+                justify-content: center;
+            }
+            .fav-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-name {
+                font-size: 3rem;
+            }
+            .typing-container {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .fav-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-details {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                display: none; /* 단순화를 위해 모바일 메뉴 숨김 처리 또는 간소화 */
+            }
+            section {
+                padding: 80px 0;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .hero-name {
+                font-size: 2.4rem;
+            }
+            .typing-container {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Kim Seon Hee</a>
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#favorites" class="nav-link">Favorites</a></li>
+                <li><a href="#dream" class="nav-link">Dream</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-tag">SOCIOLOGY PORTFOLIO</div>
+            <h1 class="hero-name">안녕하세요, <span>김선희</span>입니다.</h1>
+            <div class="typing-container">
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+            </div>
+            <a href="#about" class="scroll-indicator">
+                <span>Explore Me</span>
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="glass-card profile-card reveal">
+                    <div class="profile-avatar"></div>
+                    <h3 class="profile-name">김선희</h3>
+                    <span class="profile-sub">밝고 따뜻한 스토리텔러</span>
+                </div>
+                <div class="glass-card reveal" style="animation-delay: 0.2s;">
+                    <div class="info-details">
+                        <div class="info-box">
+                            <h4>✨ 관심 분야</h4>
+                            <p>사회학 (Sociology)</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>🎬 취미</h4>
+                            <p>영화 보기 & 감상 분석</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>✏️ 강점</h4>
+                            <p>스토리텔링 능력</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>☀️ 성격 / 분위기</h4>
+                            <p>긍정적이고 밝은 에너지</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 30px; color: var(--text-sub); font-size: 1.05rem; text-align: justify;">
+                        사람과 사회의 상호작용을 연구하는 <strong>사회학</strong>에 깊은 흥미를 느끼고 있습니다. 
+                        단순한 현상 분석에 그치지 않고, 영화 속 서사처럼 복잡한 사회 문제를 흡입력 있고 
+                        따뜻한 <strong>스토리텔링</strong>으로 풀어내어 대중과 연결하는 것이 저의 핵심 강점입니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="glass-card skills-container reveal">
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">내러티브 스토리텔링 (Narrative Storytelling)</span>
+                        <span class="skill-desc">95%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill fill-story" data-width="95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">사회 현상 분석 및 통찰 (Sociological Analysis)</span>
+                        <span class="skill-desc">85%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill fill-socio" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">콘텐츠 기획 및 시네마 리서치 (Cinema Research)</span>
+                        <span class="skill-desc">90%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill fill-movie" data-width="90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span class="skill-name">공감 및 커뮤니케이션 (Empathy & Communication)</span>
+                        <span class="skill-desc">92%</span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill fill-empathy" data-width="92%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites">
+        <div class="container">
+            <h2 class="section-title">My Favorites</h2>
+            <div class="fav-grid">
+                <div class="glass-card fav-card reveal">
+                    <div class="fav-icon">🍿</div>
+                    <h3>영화 감상</h3>
+                    <p>스크린 너머의 다양한 삶의 형태와 가치를 발견하고, 이를 시각적 서사로 재해석하는 시간을 사랑합니다.</p>
+                </div>
+                <div class="glass-card fav-card reveal" style="animation-delay: 0.1s;">
+                    <div class="fav-icon">📚</div>
+                    <h3>사회학 탐독</h3>
+                    <p>우리 사회의 구조적 틀과 트렌드를 거시적, 미시적으로 관찰하고 사유하는 지적 여정을 즐깁니다.</p>
+                </div>
+                <div class="glass-card fav-card reveal" style="animation-delay: 0.2s;">
+                    <div class="fav-icon">💡</div>
+                    <h3>아이디어 스케치</h3>
+                    <p>메모장 위에 세상의 수많은 이야기 조각들을 나만의 고유한 내러티브 구조로 설계하고 조립합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dream">
+        <div class="container">
+            <h2 class="section-title">My Dream & Goal</h2>
+            <div class="glass-card dream-card reveal">
+                <div class="dream-text">
+                    <h3>세상을 따뜻하게 바꿀 스토리와 새로운 가족</h3>
+                    <p>
+                        저의 꿈은 사회학적 통찰력과 스토리텔링 역량을 결합하여 사람들의 마음을 움직이는 <strong>‘문화 콘텐츠 크리에이터 및 사회 평론가’</strong>가 되는 것입니다. 소외된 목소리를 매력적인 서사 속에 녹여내어 세상의 편견을 허물고 싶습니다.
+                    </p>
+                    <p>
+                        더불어, 가까운 미래에 <strong>작고 소중한 강아지를 새로운 가족으로 맞이하는 것</strong>을 목표로 하고 있습니다. 생명을 책임지는 따뜻한 경험을 통해 생태와 사회적 유대에 대한 깊이를 더해 가고 싶습니다.
+                    </p>
+                    <div class="dream-tag-container">
+                        <span class="dream-tag">#임팩트스토리텔러</span>
+                        <span class="dream-tag">#사회의학자</span>
+                        <span class="dream-tag">#예비반려인</span>
+                        <span class="dream-tag">#선한영향력</span>
+                    </div>
+                </div>
+                <div class="dream-graphic">
+                    <div class="circle-main"></div>
+                    <div class="circle-orbit">
+                        <div class="satellite"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quote" class="reveal">
+        <div class="container">
+            <div class="glass-card quote-card">
+                <div class="quote-icon">“</div>
+                <div class="quote-text">사회를 읽는 예리한 눈과, 마음을 두드리는 따뜻한 이야기로 세상을 연결합니다.</div>
+                <div class="quote-author">- 김선희 -</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">Made with <span>&hearts;</span> AI & My Imagination</p>
+            <p class="footer-copy">&copy; 2026 Kim Seon Hee. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. 헤더 스크롤 효과
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. 타이핑 애니메이션 효과
+            const typingText = document.getElementById('typing-text');
+            const message = "스토리텔링으로 세상을 따뜻하게 연결하는 사회학도입니다.";
+            let index = 0;
+
+            function type() {
+                if (index < message.length) {
+                    typingText.textContent += message.charAt(index);
+                    index++;
+                    setTimeout(type, 70); // 타이핑 속도 조절
+                }
+            }
+            // 첫 화면 진입 후 약간의 딜레이 뒤 타이핑 시작
+            setTimeout(type, 600);
+
+
+            // 3. 스크롤 등장 효과 (Scroll Reveal) 및 스킬바 애니메이션
+            const revealElements = document.querySelectorAll('.reveal');
+            const skillBars = document.querySelectorAll('.skill-bar-fill');
+
+            const observerOptions = {
+                root: null,
+                threshold: 0.15, // 15% 정도 보였을 때 실행
+                rootMargin: "0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // 만약 활성화된 섹션 내에 스킬 바가 있다면 가로폭 채우기 애니메이션 실행
+                        if (entry.target.id === 'skills' || entry.target.querySelector('.skill-bar-fill')) {
+                            skillBars.forEach(bar => {
+                                const targetWidth = bar.getAttribute('data-width');
+                                bar.style.width = targetWidth;
+                            });
+                        }
+                        // 한 번 나타난 요소는 관찰 해제
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+            
+            // 초기 스킬 섹션 자체 관찰 등록
+            const skillsSection = document.getElementById('skills');
+            if(skillsSection) {
+                revealObserver.observe(skillsSection);
+            }
+        });
+    </script>
+</body>
+</html>
